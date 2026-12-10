@@ -6,6 +6,7 @@ namespace PowerFitness.DAL.Repositories.Interfaces
     {
         IMembershipRepository MembershipRepository { get; }
         IBookingRepository BookingRepository { get; }
+        ISessionRepository SessionRepository { get; }
         IGenericRepository<TEntity> GetRepository<TEntity>() where TEntity : BaseEntity;
         Task<int> SaveChangesAsync(CancellationToken ct = default);
     }
