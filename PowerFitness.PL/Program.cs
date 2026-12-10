@@ -30,6 +30,8 @@ namespace PowerFitness.PL
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
             var app = builder.Build();
 
@@ -57,7 +59,7 @@ namespace PowerFitness.PL
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Plan}/{action=Index}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}");
 
             await app.RunAsync();
         }
